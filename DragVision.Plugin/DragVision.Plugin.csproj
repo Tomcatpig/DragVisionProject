@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+	    <ProjectReference Include="..\DragVision.Controls\DragVision.Controls.csproj" />
+	    <ProjectReference Include="..\DragVision.Shared\DragVision.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="halcondotnet">
+      <HintPath>bin\Debug\net6.0-windows\halcondotnet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
