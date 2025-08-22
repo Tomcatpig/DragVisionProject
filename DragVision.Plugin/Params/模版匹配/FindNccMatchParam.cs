@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DragVision.Plugin.Params.模版匹配
+{
+    /// <summary>
+    /// 查找NCC模板匹配参数
+    /// </summary>
+    public class FindNccMatchParam:ParamInterface
+    {
+        private double minScore;
+
+        /// <summary>
+        /// 最小分数
+        /// </summary>
+        public double MinScore
+        {
+            get { return minScore; }
+            set
+            {
+                if (value >= 0 && value <= 1)
+                {
+                    minScore = value;
+                }
+                else
+                {
+                    throw new Exception("最小分数必须在0-1之间");
+                }
+            }
+        }
+
+        private int numMatches;
+
+        /// <summary>
+        /// 匹配数量
+        /// </summary>
+        public int NumMatches
+        {
+            get { return numMatches; }
+            set
+            {
+                if (value >= 0)
+                {
+                    numMatches = value;
+                }
+                else
+                {
+                    throw new Exception("匹配数量必须大于等于0");
+                }
+            }
+        }
+    }
+}
