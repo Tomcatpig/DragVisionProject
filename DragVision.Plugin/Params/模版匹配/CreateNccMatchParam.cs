@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using DragVision.Controls;
 using HalconDotNet;
+using DragVision.Attributes;
 
 namespace DragVision.Plugin.Params.模版匹配
 {
@@ -12,7 +13,8 @@ namespace DragVision.Plugin.Params.模版匹配
     /// 创建NCC模板匹配参数类
     /// 用于存储创建NCC模板匹配所需的相关参数
     /// </summary>
-    public class CreateNccMatchParam:ParamInterface
+    [DragVision.Attributes.Name("创建NCC模板匹配")]
+    public class CreateNccMatchParam : ParamInterface
     {
         /// <summary>
         /// NCC模型句柄参数

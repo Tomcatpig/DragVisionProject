@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net6.0-windows</TargetFramework>
@@ -12,6 +12,10 @@
       <HintPath>bin\Debug\net6.0-windows\halcondotnet.dll</HintPath>
     </Reference>
 
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DragVision.Attributes\DragVision.Attributes.csproj" />
   </ItemGroup>
 
   <ItemGroup>

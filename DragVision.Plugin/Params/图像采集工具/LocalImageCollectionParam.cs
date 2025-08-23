@@ -11,6 +11,7 @@ namespace DragVision.Plugin.Params.图像采集工具
     /// 本地图像集合参数类
     /// 用于存储和管理本地图像采集的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("本地图片读取")]
     public class LocalImageCollectionParam:ParamInterface
     {
         /// <summary>

@@ -11,6 +11,7 @@ namespace DragVision.Plugin.Params.Blob分析工具
     /// 连通区域参数类
     /// 用于存储和管理连通区域分析的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("区域连接")]
     public class ConnectRegionParam : ParamInterface
     {
         /// <summary>

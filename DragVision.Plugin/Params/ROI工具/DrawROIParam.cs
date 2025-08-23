@@ -12,6 +12,7 @@ namespace DragVision.Plugin.Params.ROI工具
     /// 绘制ROI参数类
     /// 用于存储和管理绘制ROI的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("绘制ROI")]
     public class DrawROIParam : ParamInterface
     {
         /// <summary>

@@ -11,6 +11,7 @@ namespace DragVision.Plugin.Params.Blob分析工具
     /// 膨胀参数类
     /// 用于存储和管理膨胀操作的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("膨胀")]
     public class DilationParam : ParamInterface
     {
         /// <summary>

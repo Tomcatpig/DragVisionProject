@@ -4,12 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DragVision.Attributes;
 
 namespace DragVision.Plugin.Params.模版匹配
 {
     /// <summary>
     /// 创建形状匹配模版参数
     /// </summary>
+    [DragVision.Attributes.Name("创建形状模板")]
     public class CreateShapeMatchParam:ParamInterface
     {
         /// <summary>
