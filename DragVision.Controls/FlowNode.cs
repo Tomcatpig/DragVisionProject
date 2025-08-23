@@ -8,6 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
+using System.Reflection;
+using DragVision.Attributes;
 
 
 namespace DragVision.Controls
@@ -384,6 +386,62 @@ namespace DragVision.Controls
         /// 节点参数接口，用于存储节点的参数对象
         /// </summary>
         public ParamInterface ParamInterface { get; set; }
+        
+        /// <summary>
+        /// 根据插件名称初始化对应的参数类实例
+        /// </summary>
+        /// <param name="pluginName">插件名称</param>
+        public void InitializeParamInterface(string pluginName)
+        {
+            // 获取所有程序集
+            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            
+            // 遍历所有程序集查找参数类
+            foreach (var assembly in assemblies)
+            {
+                try
+                {
+                    // 获取所有继承自ParamInterface的类型
+                    var paramTypes = assembly.GetTypes()
+                        .Where(t => t.IsClass && !t.IsAbstract && typeof(ParamInterface).IsAssignableFrom(t));
+                    
+                    foreach (var type in paramTypes)
+                    {
+                        // 首先尝试通过[Name("\")]注解查找匹配的参数类
+                        var nameAttribute = type.GetCustomAttributes(typeof(DragVision.Attributes.NameAttribute), false)
+                            .FirstOrDefault() as DragVision.Attributes.NameAttribute;
+                        
+                        if (nameAttribute != null && nameAttribute.Name == pluginName)
+                        {
+                            // 创建参数类实例
+                            ParamInterface = (ParamInterface)Activator.CreateInstance(type);
+                            return;
+                        }
+                        
+                        // 如果没有找到带有[Name("")]注解的匹配项，则使用原来的名称匹配逻辑
+                        // 获取类型名称（不包含命名空间）
+                        string typeName = type.Name;
+                        
+                        // 检查类型名称是否与插件名称匹配
+                        // 这里使用简单的匹配规则，实际项目中可能需要更复杂的映射逻辑
+                        if (typeName.Replace("Param", "") == pluginName || 
+                            typeName.Replace("参数", "") == pluginName ||
+                            typeName == pluginName + "Param" ||
+                            typeName == pluginName + "参数")
+                        {
+                            // 创建参数类实例
+                            ParamInterface = (ParamInterface)Activator.CreateInstance(type);
+                            return;
+                        }
+                    }
+                }
+                catch (Exception)
+                {
+                    // 忽略反射过程中可能出现的异常
+                    // 某些程序集可能无法加载或访问
+                }
+            }
+        }
         #endregion
 
     }

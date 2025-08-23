@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DragVision.Attributes;
 
 namespace DragVision.Plugin.Params.模版匹配
 {
@@ -12,6 +13,7 @@ namespace DragVision.Plugin.Params.模版匹配
     /// 查找形状模板匹配参数类
     /// 用于存储和管理查找形状模板匹配的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("查找形状模板匹配")]
     public class FindShapeModelParam : ParamInterface
     {
         /// <summary>

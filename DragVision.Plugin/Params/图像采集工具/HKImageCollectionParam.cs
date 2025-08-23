@@ -11,6 +11,7 @@ namespace DragVision.Plugin.Params.图像采集工具
     /// 海康相机图像采集参数类
     /// 用于存储和管理海康相机图像采集的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("海康相机图像采集")]
     public class HKImageCollectionParam : ParamInterface
     {
         /// <summary>

@@ -11,6 +11,7 @@ namespace DragVision.Plugin.Params.Blob分析工具
     /// 开运算参数类
     /// 用于存储和管理开运算的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("开运算(圆形)")]
     public class OpeningParam : ParamInterface
     {
         /// <summary>

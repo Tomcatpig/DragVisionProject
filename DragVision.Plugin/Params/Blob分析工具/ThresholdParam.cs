@@ -11,6 +11,7 @@ namespace DragVision.Plugin.Params.Blob分析工具
     /// 二值化参数类
     /// 用于存储和管理二值化操作的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("二值化")]
     public class ThresholdParam : ParamInterface
     {
         /// <summary>

@@ -10,6 +10,7 @@
   <ItemGroup>
 	    <ProjectReference Include="..\DragVision.Controls\DragVision.Controls.csproj" />
 	    <ProjectReference Include="..\DragVision.Shared\DragVision.Shared.csproj" />
+	    <ProjectReference Include="..\DragVision.Attributes\DragVision.Attributes.csproj" />
   </ItemGroup>
 
   <ItemGroup>

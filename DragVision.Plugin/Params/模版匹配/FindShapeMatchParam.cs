@@ -1,15 +1,18 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DragVision.Controls;
+using DragVision.Attributes;
 
 namespace DragVision.Plugin.Params.模版匹配
 {
     /// <summary>
     /// 查找形状匹配模板参数
     /// </summary>
-    public class FindShapeMatchParam
+    [DragVision.Attributes.Name("查找形状模板匹配")]
+    public class FindShapeMatchParam : ParamInterface
     {
         /// <summary>
         /// 起始角度

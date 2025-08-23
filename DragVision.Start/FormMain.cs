@@ -19,6 +19,7 @@ using DragVision.Start.Dialog;
 using DragVision.Shared.Helper;
 using System.Text.Json;
 using DragVision.Shared;
+using System.IO;
 
 namespace DragVision.Start
 {
@@ -84,6 +85,10 @@ namespace DragVision.Start
             FlowNode flowNode = new FlowNode();
             flowNode.FlowNodeName = item.Text;
             flowNode.NodeName = item.Text;  // Set NodeName to match plugin service
+            
+            // 初始化对应的参数类实例
+            flowNode.InitializeParamInterface(item.Text);
+            
             var panel = sender as MyPanel;
             flowNode.Location = panel.PointToClient(new Point(e.X, e.Y));
 
@@ -602,14 +607,13 @@ namespace DragVision.Start
         /// <param name="hobjectList">The list of HObject.</param>
         private void PluginFactory_PluginViewAction(List<HObject> hobjectList)
         {
-            HWindow hWindow = halconDisplayControl1.GetHWindow();
-            hWindow.ClearWindow();
-            HOperatorSet.SetColor(hWindow, "red");
+            halconDisplayControl1.GetHWindow().ClearWindow();
+            HOperatorSet.SetColor(halconDisplayControl1.GetHWindow(), "red");
            if(hobjectList!=null&& hobjectList.Count>0)
             {
                 foreach (var hObject in hobjectList)
                 {
-                    hWindow.DispObj(hObject);
+                    halconDisplayControl1.DisplayImage(hObject);
                 }
             }
            
@@ -686,7 +690,9 @@ namespace DragVision.Start
             }
 
             // 序列化flowData到JSON文件
-            var json = System.Text.Json.JsonSerializer.Serialize(flowData, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+            var options = new System.Text.Json.JsonSerializerOptions { WriteIndented = true };
+            options.Converters.Add(new DragVision.Controls.ParamInterfaceConverter());
+            var json = System.Text.Json.JsonSerializer.Serialize(flowData, options);
             System.IO.File.WriteAllText(filePath, json);
         }
 
@@ -727,7 +733,9 @@ namespace DragVision.Start
             try
             {
                 var json = System.IO.File.ReadAllText(filePath);
-                var flowData = System.Text.Json.JsonSerializer.Deserialize<FlowData>(json);
+                var options = new System.Text.Json.JsonSerializerOptions();
+                options.Converters.Add(new DragVision.Controls.ParamInterfaceConverter());
+                var flowData = System.Text.Json.JsonSerializer.Deserialize<FlowData>(json, options);
 
                 // 清除当前流程
                 if (tabControl1.SelectedTab != null && flowDic.ContainsKey(tabControl1.SelectedTab))
@@ -769,7 +777,7 @@ namespace DragVision.Start
                         // 设置节点参数接口对象
                         if (nodeData.ParamInterface != null)
                         {
-                            flowNode.ParamInterface = (ParamInterface)nodeData.ParamInterface;
+                            flowNode.ParamInterface = nodeData.ParamInterface;
                         }
 
                         // 注册事件处理器

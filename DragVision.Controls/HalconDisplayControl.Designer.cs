@@ -1,4 +1,4 @@
-﻿namespace DragVision.Controls
+namespace DragVision.Controls
 {
     partial class HalconDisplayControl
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
+            panel1 = new DoubleBufferedPanel();
             SuspendLayout();
             // 
             // panel1
@@ -38,6 +38,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(780, 438);
             panel1.TabIndex = 0;
+            panel1.BackColor = Color.Black;
             // 
             // HalconDisplayControl
             // 
@@ -52,6 +53,6 @@
 
         #endregion
 
-        private Panel panel1;
+        private DoubleBufferedPanel panel1;
     }
 }

@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace DragVision.Controls
 {
@@ -45,6 +46,7 @@ namespace DragVision.Controls
         /// <summary>
         /// 节点参数接口对象
         /// </summary>
-        public object ParamInterface { get; set; }
+        [JsonConverter(typeof(DragVision.Controls.ParamInterfaceConverter))]
+        public ParamInterface ParamInterface { get; set; }
     }
 }

@@ -11,6 +11,7 @@ namespace DragVision.Plugin.Params.Blob分析工具
     /// 形状变换参数类
     /// 用于存储和管理形状变换操作的相关配置参数
     /// </summary>
+    [DragVision.Attributes.Name("形状变换")]
     public class ShapeTransParam : ParamInterface
     {
         /// <summary>
